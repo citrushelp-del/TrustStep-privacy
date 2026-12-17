@@ -9,7 +9,7 @@
 <body>
   <main class="policy">
     <p class="brand"><a href="../">TrustStep</a></p>
-    <p class="meta">Son güncelleme / Last updated: 12 December 2026</p>
+    <p class="meta">Son güncelleme / Last updated: 17 December 2026</p>
     <p class="meta">Veri sorumlusu / Controller: Ahmet Şahin, independent developer, Türkiye. Contact, KVKK and GDPR requests: citrushelp@gmail.com</p>
 
     <nav class="toc">
@@ -51,12 +51,13 @@
       <ul>
         <li>Uygulama kullanım süreleri (uygulama paket adı, adı ve dakika).</li>
         <li>Telefonda yüklü uygulamaların paket adları ve adları — ebeveynin sınır koyabilmesi ve yeni uygulama bildirimi için.</li>
-        <li>Koruma durumu: kullanım erişimi, erişilebilirlik, kaldırma koruması ve web filtresinin açık olup olmadığı; kapatıldığı zaman; telefonun son görülme zamanı.</li>
-        <li>Erişilebilirlik hizmeti yalnızca öndeki uygulamanın paket adını görür, duraklatma ekranını göstermek için kullanır ve bunu sunucuya göndermez. Ekran metnini, mesajları, şifreleri veya fotoğrafları okumaz.</li>
+        <li>Koruma durumu: kullanım erişimi, erişilebilirlik, kaldırma koruması ve web filtresinin açık olup olmadığı; kapatıldığı zaman; telefonun yeniden başlatıldığı ya da başka kullanıcıya geçildiği zaman; pil düzeyi ve pil tasarrufunun TrustStep'i durdurabilip durduramayacağı; telefonun son görülme zamanı.</li>
+        <li>Erişilebilirlik hizmeti öndeki uygulamanın paket adını görür, duraklatma ekranını göstermek için kullanır ve bunu sunucuya göndermez. Ayarlar, kaldırma ve Play Store sayfalarında yalnızca sayfanın TrustStep ile ilgili olup olmadığına bakar; böyle bir sayfa açılırsa sayfayı kapatır ve ebeveyne yalnızca açıldığını bildirir. Diğer uygulamaların ekranlarını, mesajları, şifreleri veya fotoğrafları okumaz.</li>
       </ul>
       <h3>İsteğe bağlı</h3>
       <ul>
         <li>Ebeveyn telefon numarası — duraklatma ekranından ebeveyni aramak için.</li>
+        <li>Çocuğun telefon numarası, ebeveyn girerse — yardım uyarısında Ara düğmesi için.</li>
         <li>Konum bildirimi — yalnızca ebeveyn ve çocuk ikisi de açarsa ve çocuk düğmeye bastığında tek seferlik konum (yaklaşık veya tam). Arka planda konum toplanmaz. Ebeveynin tanımladığı yerler (ad, konum, yarıçap) saklanır. 90 günden eski konum bildirimleri otomatik silinir.</li>
       </ul>
       <h3>Abonelik</h3>
@@ -67,6 +68,7 @@
       <h3>Teknik veriler</h3>
       <ul>
         <li>Anlık bildirim jetonu (FCM) ve Firebase kurulum kimliği.</li>
+        <li>Uygulama bütünlüğü (Firebase App Check, Android’de Google Play Integrity): sunucu, isteklerin değiştirilmemiş TrustStep uygulamasından geldiğini doğrulamak için Google’dan kısa ömürlü bir doğrulama jetonu alır. Bu jeton saklanmaz ve kişisel içerik taşımaz.</li>
         <li>Çökme raporları (Crashlytics): hata yığını, cihaz modeli, Android/iOS sürümü, uygulama sürümü. Tüm cihazlarda; kişisel içerik içermez.</li>
         <li>Ürün analitiği (Google Analytics for Firebase): <strong>yalnızca ebeveyn cihazlarında ve varsayılan olarak kapalıdır (opt-in)</strong>; ebeveyn <strong>Ayarlar → Gizlilik → Kullanım istatistiklerini paylaş</strong> anahtarını kendi isteğiyle açtığında hangi ekranların ve özelliklerin kullanıldığı (ör. abonelik ekranı açıldı, çocuk eklendi) ölçülür. Çocuk cihazlarında hiçbir zaman açılmaz. Reklam kimliği ve çocuk adları gönderilmez. Kapatıldığında cihazdaki analitik kimliği de sıfırlanır.</li>
       </ul>
@@ -146,12 +148,13 @@
       <ul>
         <li>App usage time (package name, app name and minutes).</li>
         <li>Package names and names of installed apps, so the parent can set limits and hear about new apps.</li>
-        <li>Protection status: whether usage access, accessibility, uninstall protection and the web filter are on; when one was turned off; when the phone was last seen.</li>
-        <li>The accessibility service sees only the package name of the app in front, uses it to show the pause screen and does not upload it. It does not read screen text, messages, passwords or photos.</li>
+        <li>Protection status: whether usage access, accessibility, uninstall protection and the web filter are on; when one was turned off; when the phone restarted or switched to another user; battery level and whether battery saver may stop TrustStep; when the phone was last seen.</li>
+        <li>The accessibility service sees the package name of the app in front, uses it to show the pause screen and does not upload it. On Settings, uninstall and Play Store pages it only checks whether the page is about TrustStep; if so it closes the page and tells the parents only that it was opened. It does not read other apps' screens, messages, passwords or photos.</li>
       </ul>
       <h3>Optional</h3>
       <ul>
         <li>Parent phone number, to call a parent from the pause screen.</li>
+        <li>Child phone number, if the parent enters it, so the parent's help alert can offer a Call button.</li>
         <li>Location check-in, only when both parent and child turn it on and the child taps the button: a single approximate or precise location. No background location. Places the parent defines (name, location, radius) are stored. Check-ins older than 90 days are deleted automatically.</li>
       </ul>
       <h3>Subscription</h3>
@@ -162,6 +165,7 @@
       <h3>Technical data</h3>
       <ul>
         <li>Push token (FCM) and Firebase installation ID.</li>
+        <li>App integrity (Firebase App Check, Google Play Integrity on Android): the server receives a short-lived attestation token from Google to confirm requests come from the unmodified TrustStep app. The token is not stored and carries no personal content.</li>
         <li>Crash reports (Crashlytics): stack trace, device model, Android/iOS version, app version. On all devices; no personal content.</li>
         <li>Product analytics (Google Analytics for Firebase): <strong>parent devices only and off by default (opt-in)</strong>; only when a parent turns on <strong>Settings → Privacy → Share usage statistics</strong> do we measure which screens and features are used (for example, the subscription screen opened, a child was added). Never enabled on child devices. No advertising ID and no child names are sent. Turning it off also resets the analytics ID on the device.</li>
       </ul>

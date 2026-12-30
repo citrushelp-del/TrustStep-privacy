@@ -4,14 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TrustStep</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="canonical" href="https://proxiolabs.com/truststep/" />
+  <script>
+    (function () {
+      var hash = location.hash.slice(1).toLowerCase();
+      var sections = {};
+      var turkish = /^(tr|silme|.*-tr)$/.test(hash) ||
+        (!/^(en|deletion|.*-en)$/.test(hash) && /^tr\b/i.test(navigator.language || ""));
+      location.replace((turkish ? "https://proxiolabs.com/tr/truststep/" : "https://proxiolabs.com/truststep/") + (sections[hash] || ""));
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://proxiolabs.com/truststep/" /></noscript>
 </head>
-<body>
-  <main>
-    <p class="brand">TrustStep</p>
-    <h1>Family agreement that grows with trust</h1>
-    <p>Parental controls for ages 10–16. Gradual autonomy, not silent surveillance.</p>
-    <p><a href="privacy/">Privacy policy</a> · <a href="terms/">Terms of Service</a></p>
-  </main>
+<body style="font: 1.1rem/1.6 system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem">
+  <p>This page has moved: <a href="https://proxiolabs.com/truststep/">https://proxiolabs.com/truststep/</a></p>
+  <p lang="tr">Bu sayfa taşındı: <a href="https://proxiolabs.com/tr/truststep/">https://proxiolabs.com/tr/truststep/</a></p>
 </body>
 </html>
